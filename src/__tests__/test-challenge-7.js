@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { findPrimeNumbers } from '../assignment'
+import { findPrimeNumbers } from '../assignment.js'
 
 it('challenge - 7 : my findPrimeNumbers function can find prime numbers in an array', () => {
     expect(findPrimeNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])).toStrictEqual({

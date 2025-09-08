@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { oddNumbersWithin } from '../assignment'
+import { oddNumbersWithin } from '../assignment.js'
 
 it('challenge - 4 : my oddNumbersWithin function can find odd numbers from 0 to 10', () => {
     expect(oddNumbersWithin(10)).toStrictEqual({

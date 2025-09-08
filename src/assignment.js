@@ -15,7 +15,11 @@
 export function sumOfNumbersTo(destination) {
     console.log(destination)
     // write your code here
-    return 0
+    let sum = 0
+    for (let i = 1; i <= destination; i++) {
+        sum += i
+    }
+    return sum
 }
 
 /**
@@ -29,14 +33,19 @@ export function sumOfNumbersTo(destination) {
 export function evenNumbersWithin(destination) {
     console.log(destination)
     // get the number from 0 to destination
-    const sum = 0
-    const count = 0
-    const arrayOfEvenNumbers = []
+    let sum = 0
+    let arrayOfEvenNumbers = []
 
     // write your code here
+    for (let i = 0; i <= destination; i++) {
+        if (i % 2 === 0) {
+            arrayOfEvenNumbers.push(i)
+            sum += i
+        }
+    }
 
     return {
-        count,
+        count: arrayOfEvenNumbers.length,
         sum,
         arrayOfEvenNumbers,
     }
@@ -60,6 +69,10 @@ export function celsiusToFahrenheit(arrayOfNumbers) {
     const result = []
 
     // write your code here
+    for (let celsius of arrayOfNumbers) {
+        let fahrenheit = (celsius * 9) / 5 + 32
+        result.push(Math.trunc(fahrenheit))
+    }
 
     return result
 }
@@ -74,16 +87,22 @@ export function celsiusToFahrenheit(arrayOfNumbers) {
  * @returns {object} the count, sum, and arrayOfOddNumbers
  */
 export function oddNumbersWithin(destination) {
-    console.log(destination)
     // get the number from 0 to destination
-    const sum = 0
-    const count = 0
-    const arrayOfOddNumbers = []
+    let sum = 0
+    let count = 0
+    let arrayOfOddNumbers = []
 
     // write your code here
+    for (let i = 1; i <= destination; i++) {
+        if (i % 2 !== 0) {
+            arrayOfOddNumbers.push(i)
+            count++
+            sum += i
+        }
+    }
 
     return {
-        count,
+        count: arrayOfOddNumbers.length,
         sum,
         arrayOfOddNumbers,
     }
@@ -100,18 +119,23 @@ export function oddNumbersWithin(destination) {
  * @returns {object} the count, sum, and arrayOfMultiples
  */
 export function findMultiples(arrayOfNumbers, factor) {
-    console.log(arrayOfNumbers, factor)
-    const sum = 0
-    const count = 0
-    const arrayOfMultiples = []
+    let count = 0;
+    let sum = 0;
+    const arrayOfMultiples = [];
 
-    // write your code here
+    for (const num of arrayOfNumbers) {
+        if (num % factor === 0) {
+            arrayOfMultiples.push(num);
+            count++;
+            sum += num;
+        }
+    }
 
     return {
         count,
         sum,
         arrayOfMultiples,
-    }
+    };
 }
 
 /**
@@ -130,6 +154,19 @@ export function calculateFactorials(arrayOfNumbers) {
     const result = []
 
     // write your code here
+    for (let num of arrayOfNumbers) {
+        if (num < 0) {
+            result.push(0)
+        } else if (num === 0 || num === 1) {
+            result.push(1)
+        } else {
+            let factorial = 1
+            for (let i = 2; i <= num; i++) {
+                factorial *= i
+            }
+            result.push(factorial)
+        }
+    }
 
     return result
 }
@@ -146,11 +183,26 @@ export function calculateFactorials(arrayOfNumbers) {
  */
 export function findPrimeNumbers(arrayOfNumbers) {
     console.log(arrayOfNumbers)
-    const sum = 0
-    const count = 0
+    let sum = 0
+    let count = 0
     const arrayOfPrimes = []
 
     // write your code here
+    function isPrime(n) {
+        if (n <= 1) return false
+        for (let i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i === 0) return false
+        }
+        return true
+    }
+
+    for (let num of arrayOfNumbers) {
+        if (isPrime(num)) {
+            arrayOfPrimes.push(num)
+            sum += num
+            count++
+        }
+    }
 
     return {
         count,
@@ -172,6 +224,9 @@ export function doubleTheValues(arrayOfNumbers) {
     const result = []
 
     // write your code here
+    for (let num of arrayOfNumbers) {
+        result.push(num * 2)
+    }
 
     return result
 }
@@ -179,3 +234,13 @@ export function doubleTheValues(arrayOfNumbers) {
 // ========================
 // DO NOT REMOVE THE EXPORT KEYWORDS
 // ========================
+export {
+    sumOfNumbersTo,
+    evenNumbersWithin,
+    celsiusToFahrenheit,
+    findOddNumbers,
+    findMultiples,
+    calculateFactorials,
+    findPrimeNumbers,
+    doubleTheValues,
+}
